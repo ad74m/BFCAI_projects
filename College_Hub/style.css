@@ -1,0 +1,1274 @@
+/* =========================================
+   1. Core Styles & Reset
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #000;
+    color: white;
+    padding: 40px 20px;
+}
+
+/* Background Video */
+.video-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+#bgVideo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(35%) contrast(120%);
+}
+
+/* =========================================
+   2. Layout Structure
+   ========================================= */
+.main-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.glass-container {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 35px;
+    padding: 45px;
+    flex: 1;
+    min-width: 380px;
+    transition: 0.5s ease;
+}
+
+/* Neon Glows */
+.left-glow { box-shadow: -10px 10px 50px rgba(57, 255, 20, 0.1); }
+.right-glow { box-shadow: 10px 10px 50px rgba(0, 243, 255, 0.1); }
+
+/* =========================================
+   3. Typography & Titles
+   ========================================= */
+.neon-text-green {
+    color: #39ff14;
+    text-shadow: 0 0 15px #39ff14;
+    font-weight: 800;
+    letter-spacing: 2px;
+    font-size: 2rem;
+}
+
+.neon-text-blue {
+    color: #00f3ff;
+    text-shadow: 0 0 15px #00f3ff;
+    font-weight: 800;
+    letter-spacing: 2px;
+    font-size: 2rem;
+}
+
+.subtitle {
+    font-size: 0.85rem;
+    opacity: 0.5;
+    margin-top: 5px;
+    margin-bottom: 35px;
+}
+
+/* =========================================
+   4. Buttons & Links
+   ========================================= */
+.links-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 25px;
+    border-radius: 18px;
+    cursor: pointer;
+    text-decoration: none;
+    color: white;
+    font-weight: 600;
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid #39ff14;
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.btn:hover {
+    background: #39ff14;
+    color: black;
+    box-shadow: 0 0 30px #39ff14;
+    transform: scale(1.02);
+}
+
+/* Specific Button Colors */
+.ebook-style { border-color: #bc13fe; }
+.ebook-style:hover { background: #bc13fe; box-shadow: 0 0 30px #bc13fe; }
+.ebook-style i { color: #bc13fe; }
+.ebook-style:hover i { color: black; }
+
+.telegram-style { border-color: #0088cc; }
+.telegram-style:hover { background: #0088cc; box-shadow: 0 0 30px #0088cc; }
+.telegram-style i { color: #0088cc; }
+.telegram-style:hover i { color: black; }
+
+/* =========================================
+   5. Interactive Menus (Dropdowns)
+   ========================================= */
+.dropdown-container { width: 100%; }
+
+.expandable-menu {
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.expandable-menu.active {
+    max-height: 500px;
+    margin-top: 10px;
+    border: 1px solid rgba(57, 255, 20, 0.3);
+}
+
+/* تنسيق شبكة الواتساب لتشبه السكاشن */
+.wa-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* هيخليهم اتنين جنب بعض */
+    gap: 15px;
+    padding: 20px;
+}
+
+/* تعديل خصائص العناصر لتأخذ نفس روح السكاشن */
+.wa-item {
+    display: flex !important;
+    flex-direction: column;
+    gap: 8px;
+    height: auto;
+    padding: 15px !important;
+    font-size: 0.85rem !important;
+}
+
+/* التأثير عند الوقوف بالماوس (نفس السكاشن) */
+.wa-item:hover {
+    background: #39ff14 !important;
+    color: black !important;
+    box-shadow: 0 0 20px #39ff14 !important;
+    transform: scale(1.05);
+}
+
+.wa-item i {
+    font-size: 1.2rem;
+}
+
+/* Sections Grid (1-30) */
+.sections-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    padding: 20px;
+}
+
+.grid-item {
+    background: rgba(57, 255, 20, 0.1);
+    border: 1px solid rgba(57, 255, 20, 0.4);
+    color: white;
+    text-align: center;
+    padding: 10px 5px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: 0.3s;
+}
+
+.grid-item:hover {
+    background: #39ff14;
+    color: black;
+    box-shadow: 0 0 15px #39ff14;
+}
+
+/* =========================================
+   6. Subject Cards & Dashboard
+   ========================================= */
+.subjects-list { display: flex; flex-direction: column; gap: 15px; }
+
+.subject-item { margin-bottom: 5px; }
+
+.subject-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 18px 25px;
+    border-radius: 20px;
+    border-left: 5px solid #00f3ff;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.subject-card:hover {
+    background: rgba(0, 243, 255, 0.1);
+    transform: translateX(5px);
+}
+
+/* Subject Detail Content */
+.sub-details {
+    background: rgba(0, 0, 0, 0.4);
+    border-left: 5px solid rgba(0, 243, 255, 0.3);
+}
+
+.expandable-menu.active.sub-details { padding: 20px; }
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 8px;
+}
+
+.detail-row strong { color: #00f3ff; font-size: 0.9rem; }
+
+.task-link {
+    color: #ffbb00;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.85rem;
+}
+
+.no-task { font-size: 0.8rem; opacity: 0.5; }
+
+/* =========================================
+   7. Components & Utilities
+   ========================================= */
+.card-links { display: flex; gap: 15px; }
+
+.mini-link {
+    font-size: 1.4rem;
+    color: white;
+    opacity: 0.7;
+    transition: 0.3s;
+}
+
+.yt:hover { color: #ff0000; opacity: 1; transform: scale(1.2); }
+.dr:hover { color: #ffbb00; opacity: 1; transform: scale(1.2); }
+
+/* Icons Animation */
+.arrow { margin-left: auto; transition: 0.4s; }
+.rotate { transform: rotate(180deg); }
+
+/* =========================================
+   8. Responsive Design
+   ========================================= */
+@media (max-width: 900px) {
+    .main-wrapper { flex-direction: column; }
+    
+    .sections-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .glass-container {
+        padding: 30px 20px;
+        min-width: 100%;
+    }
+}
+
+/* تنسيق لما ميكونش فيه اساينمنت */
+.no-task {
+    color: #ff4d4d !important; /* لون أحمر */
+    cursor: not-allowed; /* شكل الماوس "ممنوع" */
+    opacity: 0.6;
+    pointer-events: none; /* يمنع الضغط نهائياً */
+    text-decoration: none !important;
+}
+
+/* تنسيق لما يكون فيه اساينمنت */
+.task-link {
+    color: #ffd700 !important; /* لون أصفر ذهبي */
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.task-link:hover {
+    text-shadow: 0 0 10px #ffd700;
+    letter-spacing: 1px;
+}
+
+/* قائمة المهام الفرعية (بشكل حلو) */
+.tasks-sub-menu {
+    display: none; /* مخفية في البداية */
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 10px;
+    margin-top: 10px;
+    border-left: 2px solid #ffd700;
+}
+
+.tasks-sub-menu.active {
+    display: block; /* تظهر لما نضغط على View Tasks */
+}
+
+/* تنسيق زرار الجدول الجديد */
+.schedule-style {
+    border-color: #ffff00 !important; /* لون أصفر نيون */
+    margin-top: 10px; /* مسافة بسيطة عن البوت */
+}
+
+.schedule-style:hover {
+    background: #ffff00 !important;
+    color: black !important;
+    box-shadow: 0 0 30px #ffff00 !important;
+}
+
+/* عشان نضمن إن الأيقونة والخط مظبوطين بالظبط زي اللي قبله */
+.schedule-style i {
+    color: inherit;
+}
+
+/* 1. منع الرمشة: الموقع مخفي افتراضياً */
+.main-wrapper {
+    display: none !important; 
+}
+
+#login-page {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    /* 1. قلل الـ 0.8 دي لـ 0.3 أو 0.4 عشان الفيديو يوضح */
+    background: rgba(0, 0, 0, 0.4); 
+    
+    /* 2. شيل السطر ده لو مش عايز الفيديو يكون "مغبش" أو "Blur" */
+    backdrop-filter: none; 
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-card {
+    text-align: center;
+    padding: 40px 30px;
+    max-width: 400px;
+    width: 100%;
+    border-radius: 20px;
+    /* زجاجي (Glassmorphism) عشان يتماشى مع الديزاين */
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(0, 255, 133, 0.2);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+}
+
+
+.login-card h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.login-subtitle {
+    color: #888;
+    font-size: 0.9rem;
+    margin-bottom: 30px;
+}
+
+.google-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: white;
+    color: #333;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 0 auto;
+    width: fit-content;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.google-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 255, 133, 0.3);
+}
+
+.google-btn img {
+    width: 20px;
+    height: 20px;
+}
+
+.user-nav {
+    position: fixed;
+    top: 20px;
+    right: 20px; /* خليه يمين أو شمال حسب رغبتك */
+    z-index: 1000;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(6px);
+    padding: 8px 15px;
+    border-radius: 50px;
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.user-info:hover {
+    background: rgba(0, 255, 255, 0.1);
+    border-color: #00ffff;
+}
+
+#user-photo {
+    width: 30px; /* كانت 35، خليناها 30 */
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid #00ffff;
+}
+
+
+.user-info {
+    padding: 6px 12px; /* صغرنا الـ padding كمان عشان تلم نفسها */
+    gap: 10px;
+}
+
+#user-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.logout-dropdown {
+    display: none;
+    position: absolute;
+    top: 110%;
+    right: 0;
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid #ff4444;
+    border-radius: 10px;
+    overflow: hidden;
+    min-width: 120px;
+}
+
+.logout-dropdown button {
+    width: 100%;
+    padding: 10px;
+    background: none;
+    border: none;
+    color: #ff4444;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.logout-dropdown button:hover {
+    background: #ff4444;
+    color: white;
+}
+
+.recent-accounts-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.account-item {
+    cursor: pointer;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.account-item img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 2px solid #00ffff;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+}
+
+.account-item:hover {
+    transform: translateY(-5px);
+}
+
+.account-item span {
+    display: block;
+    font-size: 0.8rem;
+    margin-top: 5px;
+    color: #fff;
+}
+
+.account-item {
+    cursor: pointer;
+    position: relative;
+}
+
+.account-item::after {
+    content: 'Log In';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 255, 255, 0.8);
+    color: black;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.account-item:hover::after {
+    opacity: 1;
+}
+
+.account-item:hover img {
+    filter: brightness(0.5);
+    border-color: #fff;
+}
+
+/* ستايل زرار الأدمن - بارز وشيك */
+.admin-link {
+    width: 100%;
+    background: rgba(0, 255, 255, 0.05) !important; /* خلفية خفيفة أوي عشان يبرز عن Logout */
+    border: none !important;
+    border-bottom: 1px solid rgba(0, 255, 255, 0.2) !important; /* خط سماوي بدل الأبيض */
+    color: #00ffff !important; /* اللون السماوي اللي أنت عايزه */
+    padding: 12px 15px !important;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-weight: 600; /* خليه أثقل شوية عشان يبان */
+    transition: all 0.3s ease;
+}
+
+/* لما تقف عليه (Hover) */
+.admin-link:hover {
+    background: rgba(0, 255, 255, 0.2) !important; /* الخلفية تتقل */
+    color: #ffffff !important; /* الخط يقلب أبيض زي ما طلبت */
+    padding-left: 20px !important; /* حركة صياعة: يزق يمين شوية لما تقف عليه */
+}
+
+.admin-link i {
+    color: #00ffff; /* الأيقونة تفضل خضراء عشان الدرع */
+    transition: 0.3s;
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.sub-link:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-left-color: #00ff00 !important;
+    transition: 0.3s;
+}
+
+.fade-in-task {
+    animation: slideUp 0.3s ease-out;
+}
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* اللون الأساسي للرابط */
+.sub-link, .sub-link:link {
+    color: #00ff00 !important; /* أخضر نيون */
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+/* اللون لما تضغط عليه أو بعد ما تزوره (عشان ما يقلبش بنفسجي) */
+.sub-link:visited {
+    color: #00ff00 !important; /* بيفضل أخضر حتى بعد الزيارة */
+}
+
+/* تأثير عند مرور الماوس (Hover) */
+.sub-link:hover {
+    color: #00ffff !important; /* يقلب لبني فاتح عند اللمس */
+    text-shadow: 0 0 10px #00ff00;
+}
+
+.about-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    color: #ccc;
+    position: relative;
+    overflow: hidden;
+}
+
+/* حركة التوهج أول ما تقف بالماوس */
+.about-option:hover {
+    background: rgba(0, 255, 255, 0.05);
+    color: #00ff00;
+    padding-left: 20px; /* حركة زق بسيطة للشمال */
+    text-shadow: 0 0 10px rgba(0, 255, 0, 0.7), 0 0 20px rgba(0, 255, 255, 0.5);
+    box-shadow: inset 5px 0 0 #00ff00; /* خط نيون صغير على الجنب */
+}
+
+.about-option i {
+    font-size: 1.1em;
+    transition: transform 0.3s ease;
+}
+
+.about-option:hover i {
+    transform: rotate(360deg) scale(1.2); /* الأيقونة تلف وتكبر شوية */
+    color: #00ffff;
+}
+
+.logout-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #ff4d4d; /* لون أحمر هادي في العادي */
+}
+
+/* التأثير عند الوقوف بالماوس (Hover) */
+.logout-option:hover {
+    background: rgba(255, 77, 77, 0.05);
+    padding-left: 20px;
+    text-shadow: 0 0 10px rgba(255, 77, 77, 0.7);
+}
+
+/* حركة الباب */
+.logout-option:hover .door-icon::before {
+    content: "\f2f6"; /* كود أيقونة الباب المفتوح في FontAwesome */
+    color: #ff0000;
+    filter: drop-shadow(0 0 5px #ff0000);
+}
+
+.door-icon {
+    font-size: 1.1em;
+    transition: all 0.2s ease;
+}
+
+/* هزة بسيطة للأيقونة عشان تلفت النظر */
+.logout-option:hover .door-icon {
+    transform: scale(1.2);
+}
+
+.done-btn:active {
+    transform: scale(1.5);
+    transition: 0.1s;
+}
+.task-row {
+    transition: 0.3s;
+    border-radius: 8px;
+    padding: 5px;
+}
+.task-row:hover {
+    background: rgba(0, 255, 255, 0.05);
+}
+
+.notification-wrapper { 
+    position: relative; 
+    cursor: pointer; 
+}
+
+.bell-icon i { font-size: 1.5rem; color: #00ffff; filter: drop-shadow(0 0 5px #00ffff); }
+.badge {
+    position: absolute; top: -5px; right: -5px;
+    background: #ff0055; color: white; font-size: 0.7rem;
+    padding: 2px 6px; border-radius: 50%; box-shadow: 0 0 10px #ff0055;
+}
+.notif-dropdown {
+    position: absolute; top: 40px; right: 0; width: 280px;
+    display: none; flex-direction: column; z-index: 1000;
+}
+.notif-dropdown.active { display: flex; animation: fadeIn 0.3s ease; }
+.notif-header { display: flex; justify-content: space-between; padding: 10px; border-bottom: 1px solid #444; font-size: 0.9rem; }
+.read-all-btn { background: transparent; border: none; color: #00ff00; cursor: pointer; font-size: 0.8rem; }
+
+.user-nav {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 15px; /* المسافة بين الجرس والبروفايل */
+}
+
+
+/* الجروب اللي شايل الجرس والبروفايل جنب بعض */
+
+
+.bell-icon {
+    font-size: 1.4rem;
+    color: #00ffff;
+    cursor: pointer;
+    filter: drop-shadow(0 0 5px #00ffff);
+    transition: 0.3s;
+    position: relative;
+}
+
+/* تنسيق الـ Dropdown عشان يفتح تحتهم مظبوط */
+.notif-dropdown {
+    position: absolute;
+    top: 50px;
+    right: 50px; /* تظبيط مكانه تحت الجرس */
+    width: 280px;
+    display: none;
+    flex-direction: column;
+}
+
+.notif-dropdown.active {
+    display: flex;
+}
+
+.notif-item:hover { background: rgba(255,255,255,0.05); cursor: default; }
+.notif-item {
+    transition: all 0.4s ease-in-out;
+    border-left: 3px solid transparent; /* عشان لما يظهر Border ميهزش الكلام */
+}
+
+/* ── Unread item: smooth fade-out animation when marked as read ── */
+.notif-item-unread {
+  transition: border-left-color 0.4s ease, background 0.5s ease, opacity 0.4s ease;
+}
+
+/* تنسيق الحاوية الرئيسية للقائمة */
+#notification-dropdown {
+    max-height: 400px; /* أقصى طول للقائمة قبل ما تظهر السكرول */
+    overflow-y: auto;  /* تفعيل السكرول الرأسي */
+    width: 320px;      /* عرض مناسب للموبايل */
+}
+
+/* تحسين شكل السكرول بار عشان ميبقاش شكله وحش */
+#notification-dropdown::-webkit-scrollbar {
+    width: 5px;
+}
+
+#notification-dropdown::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+#notification-dropdown::-webkit-scrollbar-thumb {
+    background: #00ffff;
+    border-radius: 10px;
+}
+
+@media (max-width: 480px) {
+    /* تظبيط القائمة عشان متبقاش مقطوعة */
+    #notification-dropdown {
+        width: 90vw !important; /* تاخد 90% من عرض الشاشة */
+        position: fixed !important; /* تفصل نفسها عن مكان الجرس */
+        top: 70px !important;
+        left: 50% !important; /* تروح لنص الشاشة */
+        right: auto !important;
+        transform: translateX(-50%) !important; /* تتوسطن بالظبط */
+        max-height: 70vh !important; /* طول مناسب للموبايل */
+        border-radius: 25px !important;
+        box-shadow: 0 10px 50px rgba(0, 0, 0, 0.8);
+    }
+
+    /* التأكد إن الصفحة نفسها متبقاش واسعة بزيادة أو بتتحرك يمين وشمال */
+    body, html {
+        overflow-x: hidden;
+        position: relative;
+        width: 100%;
+    }
+}
+
+/* Sidebar Style */
+.sidebar {
+    position: fixed;
+    left: -250px; /* مخفي في البداية */
+    top: 0;
+    width: 250px;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(8px);
+    border-right: 1px solid rgba(0, 255, 255, 0.2);
+    transition: 0.4s ease-in-out;
+    z-index: 99999;
+    padding-top: 60px;
+}
+
+.sidebar.active {
+    left: 0; /* يظهر لما نضغط على الزرار */
+}
+
+.sidebar-item {
+    padding: 15px 25px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.sidebar-item:hover {
+    background: rgba(0, 255, 255, 0.1);
+    color: #00ffff;
+    padding-left: 35px;
+}
+/* Sidebar Overlay */
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    z-index: 9998;
+}
+
+/* Sidebar Item Style */
+.sidebar-item {
+    padding: 18px 25px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: 0.3s ease;
+    border-left: 4px solid transparent;
+}
+
+.sidebar-item.active {
+    color: #00ffff;
+    background: rgba(0, 255, 255, 0.05);
+    border-left-color: #00ffff;
+}
+
+.sidebar-item:hover {
+    color: #00ffff;
+    padding-left: 30px;
+    background: rgba(0, 255, 255, 0.08);
+}
+
+.sidebar-item i { font-size: 1.2rem; width: 25px; }
+
+/* إخفاء السكاشن في البداية */
+.content-section { display: none; }
+/* PERF: 0.15s on mobile is the sweet spot — snappy but not jarring.
+   translateY costs an extra layout pass; opacity-only is GPU-composited only. */
+.content-section.active { display: block; animation: fadeIn 0.15s ease-out; }
+
+/* الحاوية اللي لامة الجرس والمنيو والبروفايل */
+.nav-right-group {
+    display: flex;
+    flex-direction: row; /* يضمن إنهم سطر واحد */
+    align-items: center;
+    justify-content: flex-end;
+    gap: 20px; /* المسافة اللي بينهم */
+}
+
+/* عشان الجرس والمنيو ميهزوش الهيدر */
+.menu-toggle, .bell-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    width: 40px;
+}
+
+/* تصغير الأيقونات شوية في الموبايل عشان الزحمة */
+@media (max-width: 480px) {
+    .nav-right-group {
+        gap: 10px;
+    }
+    .menu-toggle, #bell-icon {
+        font-size: 1.2rem !important;
+    }
+}
+/* المحتوى الرئيسي */
+.main-body-container {
+    padding: 20px;
+    margin-top: 80px; /* عشان ميبقاش تحت الهيدر */
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+/* السكاشن */
+.content-section {
+    display: none; /* الكل مخفي */
+}
+
+.content-section.active {
+    display: block;
+    /* PERF: opacity-only animation — no translateY = no layout cost, pure GPU composite */
+    animation: fadeIn 0.15s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+
+#auth-loader {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+/* ========== QUIZ TAKE UI — Mobile Responsive ========== */
+
+/* منع أي overflow أفقي في الـ quiz */
+#quiz-take-ui,
+#quiz-questions-area,
+#quiz-take-header {
+    max-width: 100%;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+/* الـ VS Code editor على الموبايل */
+#vscode-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.vscode-editor-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.CodeMirror, .CodeMirror-scroll {
+    max-width: 100%;
+}
+
+/* الـ Terminal output على الموبايل */
+#term-output {
+    overflow-x: auto;
+    word-break: break-word;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* الـ feedback panels */
+#code-quiz-feedback,
+#term-feedback {
+    max-width: 100%;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+/* run output panel */
+#run-output-panel {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+/* ======= Mobile ≤ 600px ======= */
+@media (max-width: 600px) {
+
+    /* الـ quiz header */
+    #quiz-take-header > div {
+        padding: 12px 14px !important;
+    }
+
+    /* الـ VS Code title bar — تصغير الفونت */
+    #vscode-wrap [style*="Segoe UI"] {
+        font-size: 0.65rem !important;
+    }
+
+    /* الـ editor نفسه */
+    .CodeMirror {
+        font-size: 12px !important;
+    }
+
+    /* الـ terminal input/output */
+    #term-output,
+    #term-input,
+    #term-prompt {
+        font-size: 12px !important;
+    }
+
+    /* status bar في الـ VS Code */
+    #vscode-statusbar {
+        font-size: 0.58rem !important;
+        gap: 8px !important;
+        padding: 0 6px !important;
+    }
+
+    /* الـ run bar */
+    #run-code-btn {
+        font-size: 0.65rem !important;
+        padding: 3px 10px !important;
+    }
+
+    /* الـ submit buttons */
+    #code-quiz-submit-btn,
+    #term-quiz-submit-btn {
+        padding: 12px !important;
+        font-size: 0.9rem !important;
+    }
+
+    /* الـ score box في الـ feedback */
+    #code-quiz-feedback > div,
+    #term-feedback > div {
+        padding: 14px !important;
+    }
+
+    /* الـ timer display */
+    #quiz-timer-display {
+        padding: 6px 12px !important;
+    }
+    #quiz-timer-text {
+        font-size: 1rem !important;
+    }
+
+    /* MCQ questions */
+    .quiz-option {
+        padding: 10px 12px !important;
+        font-size: 0.85rem !important;
+    }
+
+    /* back button */
+    .back-btn {
+        font-size: 0.8rem !important;
+        padding: 6px 12px !important;
+    }
+}
+
+/* ======= Very small ≤ 380px ======= */
+@media (max-width: 380px) {
+    .CodeMirror,
+    #term-output,
+    #term-input {
+        font-size: 11px !important;
+    }
+
+    #vscode-statusbar {
+        display: none !important; /* إخفاء الـ status bar على الشاشات الصغيرة جداً */
+    }
+}
+/* ── Quiz LIVE badge animation ─────────────────── */
+@keyframes livePulse {
+  0%   { opacity: 1;   box-shadow: 0 0 4px rgba(200,40,60,0.5); }
+  50%  { opacity: 0.8; box-shadow: 0 0 8px rgba(200,40,60,0.7); }
+  100% { opacity: 1;   box-shadow: 0 0 4px rgba(200,40,60,0.5); }
+}
+@keyframes liveDotBlink {
+  0%, 100% { opacity: 1;    box-shadow: 0 0 5px 1px rgba(224,48,80,0.7); }
+  50%       { opacity: 0.2; box-shadow: none; }
+}
+@keyframes liveDotBlinkCard {
+  0%, 100% { opacity: 1;    box-shadow: 0 0 5px 1px rgba(192,132,252,0.7); }
+  50%       { opacity: 0.2; box-shadow: none; }
+}
+/* ══════════════════════════════════════════
+   PERFORMANCE OPTIMIZATIONS
+   GPU-accelerated layers + layout isolation
+   ══════════════════════════════════════════ */
+
+/* Promote video background to its own GPU layer */
+#bgVideo, #catVideo {
+  will-change: opacity;
+  transform: translateZ(0);
+}
+
+/* Subject & home cards: GPU compositing — only promote on hover (not permanently)
+   Permanent will-change on 10+ cards wastes mobile GPU memory and causes stuttering */
+.sub-menu-card, .sc-card, .quiz-card-new, .ta-card-new, .adm-card, .pi-card {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+/* Only allocate a GPU layer when the card is actively being interacted with */
+@media (hover: hover) {
+  .sub-menu-card:hover, .sc-card:hover, .quiz-card-new:hover,
+  .ta-card-new:hover, .adm-card:hover, .pi-card:hover {
+    will-change: transform;
+  }
+}
+
+/* Sidebar transitions on GPU */
+#mainSidebar {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* Content sections: isolate layout so repaints don't cascade */
+.content-section {
+  contain: layout style;
+}
+
+/* Reduce expensive box-shadow animations on mobile */
+@media (max-width: 860px) {
+  .sub-menu-card, .sc-card, .quiz-card-new, .ta-card-new {
+    will-change: auto;
+  }
+  /* PERF: pulse-dot uses transform+opacity — promote to GPU layer */
+  [id^="stu-dot-"] {
+    will-change: transform, opacity;
+  }
+  /* Faster, lighter entrance animations on mobile — already 0.15s, disable entirely for instant feel */
+  .content-section.active {
+    animation: none !important;
+  }
+  /* PERF: backdrop-filter is the single most expensive CSS property on mobile */
+  .glass-container, .sc-card, .smc-card, .sub-menu-card {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  /* Disable tilt effect (mouse events) on touch devices */
+  @media (hover: none) {
+    .sub-menu-card:active, .sc-card:active {
+      transform: scale(0.97) !important;
+      transition: transform 0.1s ease !important;
+    }
+  }
+}
+
+/* ══ Mobile layout: fix overflowing frames ══ */
+@media (max-width: 600px) {
+  /* Subject page grid: single column, no overflow */
+  .subj-grid {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  /* Subject page cards don't exceed viewport */
+  .subj-card, .subj-block {
+    min-width: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Quiz cards fill width cleanly */
+  .quiz-card-new {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  /* Fix any horizontal overflow from wide elements */
+  #subject-page, #home-section, #quiz-section {
+    overflow-x: hidden !important;
+  }
+
+  /* Notification dropdown: full width on mobile */
+  #notification-dropdown {
+    width: calc(100vw - 24px) !important;
+    right: 0 !important;
+    left: auto !important;
+  }
+}
+/* ── Announcements icon wrapper for badge anchoring ── */
+.ann-icon-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  /* explicit size so the absolute badge always has a stable anchor point */
+  width: 1.1em;
+  height: 1.1em;
+}
+
+/* ── Announcements Unread Badge ── */
+/* Styled identically to the bell #notification-count badge */
+.ann-unread-badge {
+  display: none;
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  background: #ff0055;
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 800;
+  border-radius: 10px;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  box-shadow: 0 0 8px #ff0055;
+  z-index: 100;
+  pointer-events: none;
+  border: 1.5px solid #080808;
+  white-space: nowrap;
+}
+.ann-unread-badge.visible {
+  display: inline-flex;
+}
+
+/* ── Shake animation for unread announcements icon ── */
+/* 3s total cycle: quick ~0.7s shake burst, then ~2.3s pause — like a bell ringing for attention */
+@keyframes ann-icon-shake {
+  0%,100% { transform: rotate(0deg); }
+  5%       { transform: rotate(-18deg); }
+  10%      { transform: rotate(16deg); }
+  15%      { transform: rotate(-12deg); }
+  20%      { transform: rotate(10deg); }
+  25%      { transform: rotate(-6deg); }
+  30%      { transform: rotate(4deg); }
+  35%, 99% { transform: rotate(0deg); }
+}
+.ann-icon-shake {
+  animation: ann-icon-shake 3s ease infinite;
+  transform-origin: top center;
+}
+
+/* Ensure nav items are position:relative + overflow:visible so badge isn't clipped */
+#nav-announcements,
+#ssb-announcements,
+#tn-nav-announcements,
+#mbn-announcements {
+  position: relative;
+  overflow: visible !important;
+}
+/* ── Presence: pulsing online dot ── */
+/* PERF: box-shadow animation forces repaint every frame — replaced with
+   transform+opacity which are GPU-composited and cost nothing on mobile */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1;    transform: scale(1); }
+  50%       { opacity: 0.55; transform: scale(1.25); }
+}
