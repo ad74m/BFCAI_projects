@@ -1,57 +1,63 @@
-<div align="center">
+# Connect Four AI
 
-<img src="assets/hero.svg" width="100%" alt="Connect Four AI: Minimax with alpha-beta pruning">
+Connect Four is a two-player game: take turns dropping pieces into a board, and the first to get four in a row wins.
 
-![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
-![Dependencies](https://img.shields.io/badge/dependencies-none-4cc38a)
-![Tests](https://img.shields.io/badge/tests-11%20passing-4cc38a)
-![Interfaces](https://img.shields.io/badge/interfaces-CLI%20%2B%20GUI-f0b429)
+In this project you can play it against the computer. The AI uses **Minimax with alpha-beta pruning**: it looks several moves ahead, assumes you will answer with your best move, and picks the best move for itself.
 
-A playable Connect Four game with an AI opponent, built for an **Artificial Intelligence** course project (2026/2027).
+Built for an Artificial Intelligence course project (2026/2027).
 
-<table><tr>
-<td align="center" width="96"><a href="#start"><img src="assets/icon_start.svg" width="38" alt=""><br><b>Start</b></a></td>
-<td align="center" width="96"><a href="#screens"><img src="assets/icon_screens.svg" width="38" alt=""><br><b>Screens</b></a></td>
-<td align="center" width="96"><a href="#rules"><img src="assets/icon_rules.svg" width="38" alt=""><br><b>Game</b></a></td>
-<td align="center" width="96"><a href="#ai"><img src="assets/icon_ai.svg" width="38" alt=""><br><b>AI</b></a></td>
-<td align="center" width="96"><a href="#levels"><img src="assets/icon_levels.svg" width="38" alt=""><br><b>Levels</b></a></td>
-<td align="center" width="96"><a href="#speed"><img src="assets/icon_speed.svg" width="38" alt=""><br><b>Speed</b></a></td>
-<td align="center" width="96"><a href="#code"><img src="assets/icon_code.svg" width="38" alt=""><br><b>Code</b></a></td>
-<td align="center" width="96"><a href="#tests"><img src="assets/icon_tests.svg" width="38" alt=""><br><b>Tests</b></a></td>
-</tr></table>
+![The game window](assets/gui.png)
 
-</div>
+## Project idea
 
-<img src="assets/divider.svg" width="100%" alt="">
+A good computer opponent cannot just pick any legal move. It has to look ahead, imagine the other player's replies, and choose the move with the best guaranteed result. That makes Connect Four a good AI exercise.
 
-<a id="start"></a>
+**Goal:** a Connect Four game with an AI opponent, three difficulty levels, and clean code that can be tested.
 
-## <img src="assets/icon_start.svg" width="30" alt="">&nbsp; Quick start
+The project covers six objectives:
+
+1. Model the game: state, moves, winner and score.
+2. Search ahead with Minimax.
+3. Skip useless branches with alpha-beta pruning.
+4. Estimate who is winning in an unfinished game.
+5. Offer Easy, Medium and Hard levels.
+6. Provide a text interface, a window interface and unit tests.
+
+## Game rules
+
+- The board has 7 columns and 6 rows (42 cells).
+- X (red) moves first, then O (yellow). Players take turns.
+- A piece falls to the lowest empty cell in the chosen column.
+- Four in a row wins: across, up or diagonal.
+- If the board is full and nobody has four in a row, it is a draw.
+
+## How to run
+
+You only need Python 3. There are no libraries to install.
 
 ```bash
 cd connect4_minimax
 
-python main.py                      # text game
-python main.py --gui                # window game (same as: python run_gui.py)
-python main.py --rows 7 --cols 8    # bigger board
+python main.py                      # play in the terminal
+python main.py --gui                # play in a window
+python run_gui.py                   # shortcut for the window
+python main.py --rows 7 --cols 8    # use a bigger board
 ```
 
-No packages to install. The window version uses `tkinter`, which some Linux systems ship separately (`sudo apt install python3-tk`).
+The board must be at least 4 × 4. On some Linux systems, the window version also needs `tkinter`:
 
-**Three modes:** Human vs AI · AI vs AI · Human vs Human
+```bash
+sudo apt install python3-tk
+```
 
-<img src="assets/divider.svg" width="100%" alt="">
+## How to play
 
-<a id="screens"></a>
+There are three modes: Human vs AI, AI vs AI, and Human vs Human.
 
-## <img src="assets/icon_screens.svg" width="30" alt="">&nbsp; Screens
+- **Terminal:** choose the mode, the AI level and your side, then type a column number on each turn.
+- **Window:** choose the mode, your side and the AI level, press **New game**, then click a column.
 
-<div align="center">
-<img src="assets/gui.png" width="80%" alt="The tkinter window during a game">
-</div>
-
-<details>
-<summary><b>Text interface</b></summary>
+After each AI move, the terminal shows how many positions it searched and how long it took:
 
 ```text
 AI (hard) plays column 4  [1319 nodes, 0.02s]
@@ -66,116 +72,112 @@ AI (hard) plays column 4  [1319 nodes, 0.02s]
 +---+---+---+---+---+---+---+
 ```
 
-Invalid input is rejected with a clear message: not a number, outside the board, or a full column.
-</details>
+## How the AI works
 
-<img src="assets/divider.svg" width="100%" alt="">
+### Key terms
 
-<a id="rules"></a>
-
-## <img src="assets/icon_rules.svg" width="30" alt="">&nbsp; The game
-
-| Element | In this project |
+| Term | Meaning |
 |---|---|
-| **State** | Board (tuple of rows), player to move, winner, pieces played |
-| **Initial state** | Empty 6 × 7 board, **X** (red) moves first |
-| **Actions** | Any column whose top cell is empty |
-| **Result** | The piece falls to the lowest empty cell; a new state is returned |
-| **Terminal test** | Four in a row, or a full board |
-| **Utility** | `+1` X wins · `-1` O wins · `0` draw |
+| Depth | How many moves ahead the AI looks |
+| MAX and MIN | X tries to get the highest score, O the lowest |
+| Heuristic | An estimate of who is winning when the search stops early |
+| Pruning | Skipping branches that cannot change the final choice |
 
-<img src="assets/divider.svg" width="100%" alt="">
+### Minimax
 
-<a id="ai"></a>
+1. **Generate:** list every column that is not full.
+2. **Look ahead:** try each move, then each reply, until the game ends or the depth limit is reached.
+3. **Score:** give each final position a number.
+4. **Back up:** MAX keeps the highest value, MIN keeps the lowest. The AI plays the best move.
 
-## <img src="assets/icon_ai.svg" width="30" alt="">&nbsp; How the AI thinks
+Example: MAX has three moves, and MIN has three replies to each.
 
-```mermaid
-flowchart LR
-    A([Current board]) --> B[Try each legal move<br/>centre columns first]
-    B --> C{Game over or<br/>depth limit?}
-    C -- No --> D[Opponent replies<br/>MAX / MIN alternate] --> C
-    C -- Game over --> E[Win / loss: ±10,000 + depth<br/>Draw: 0]
-    C -- Depth limit --> F[Heuristic score]
-    E --> G([Back up values and play the best move])
-    F --> G
-```
+| MAX's move | Scores after MIN's replies | MIN picks |
+|---|---|--:|
+| Left | 3, 12, 8 | 3 |
+| Middle | 2, 4, 6 | 2 |
+| Right | 14, 5, 2 | 2 |
 
-**Alpha-beta pruning** stops exploring a branch as soon as it can no longer change the decision. Adding the remaining depth to a win makes the AI prefer **faster wins and slower losses**.
+MAX then picks the highest of 3, 2 and 2, so it plays the left move.
 
-**Heuristic:** every window of 4 cells that only one player can still complete is scored (positive for X, negative for O).
+### Alpha-beta pruning
 
-| Pieces in an open window | 1 | 2 | 3 |
-|---|:-:|:-:|:-:|
-| Score | ±1 | ±5 | ±25 |
+Alpha-beta gives the same answer as Minimax with less work.
 
-Each piece in the centre column adds another ±3. A window holding both colours scores 0.
+In the example above, MAX already knows the left move is worth 3. The first reply to the middle move scores 2, so MIN can force 2 or less there. The other two replies (4 and 6) do not need to be checked.
 
-<img src="assets/divider.svg" width="100%" alt="">
+The AI also tries the centre columns first, which helps it prune more.
 
-<a id="levels"></a>
+### Scoring
 
-## <img src="assets/icon_levels.svg" width="30" alt="">&nbsp; Difficulty levels
+A win scores 10,000 plus the remaining depth, a loss scores the same with a minus sign, and a draw scores 0. Adding the depth makes the AI win as soon as possible and delay a loss.
 
-| Level | Looks ahead | Random moves | Positions* | Time* |
-|---|:-:|:-:|--:|--:|
-| 🟢 **Easy** | 2 moves | 30% | 20 | < 1 ms |
-| 🟡 **Medium** | 4 moves | none | 172 | ≈ 3 ms |
-| 🔴 **Hard** | 6 moves | none | 1,319 | ≈ 20 ms |
+If the depth limit is reached first, the AI checks every line of 4 cells (69 lines on a 6 × 7 board):
 
-<sub>* First move on a 6 × 7 board, when a search is run. Times depend on the machine.</sub>
+| Pieces in the line | Score for X | Score for O |
+|---|--:|--:|
+| 1 | +1 | -1 |
+| 2 | +5 | -5 |
+| 3 | +25 | -25 |
 
-<img src="assets/divider.svg" width="100%" alt="">
+A line that holds both X and O scores 0, because nobody can complete it. Each piece in the centre column adds another 3 points (+3 for X, -3 for O).
 
-<a id="speed"></a>
+## Difficulty levels
 
-## <img src="assets/icon_speed.svg" width="30" alt="">&nbsp; Performance
+| Level | Moves ahead | Random moves | Positions searched | Time |
+|---|--:|--:|--:|--:|
+| Easy | 2 | 30% | 20 | 0.3 ms |
+| Medium | 4 | none | 172 | 2 ms |
+| Hard | 6 | none | 1,319 | 15 ms |
 
-<img src="assets/pruning.svg" width="100%" alt="Alpha-beta searches 1,319 positions at depth 6 instead of 137,256">
+Positions and time are for the first move on a 6 × 7 board, when a search is run. Time depends on your computer.
 
-<img src="assets/divider.svg" width="100%" alt="">
+## Why alpha-beta matters
 
-<a id="code"></a>
+Positions searched for the first move:
 
-## <img src="assets/icon_code.svg" width="30" alt="">&nbsp; Architecture
+| Depth | Plain Minimax | With alpha-beta | Difference |
+|--:|--:|--:|--:|
+| 4 | 2,800 | 172 | 16× fewer |
+| 5 | 19,607 | 674 | 29× fewer |
+| 6 | 137,256 | 1,319 | 104× fewer |
 
-```mermaid
-flowchart TD
-    main[main.py / run_gui.py] --> cli[cli.py] & gui[gui.py]
-    cli --> runner[game_runner.py]
-    cli & gui --> players[players.py]
-    players --> ai[minimax.py]
-    ai --> iface[[game_interface.py]]
-    rules[connect_four.py] -. implements .-> iface
-```
+At depth 6, the search time drops from about 2.9 seconds to about 0.015 seconds.
 
-| File | Responsibility |
+## Project structure
+
+The project has 10 Python files (565 lines) and uses no external libraries.
+
+| File | What it does |
 |---|---|
-| `game_interface.py` | The contract the AI works through |
-| `connect_four.py` | Rules, winner detection, heuristic |
+| `game_interface.py` | Lists the functions a game must provide to the AI |
+| `connect_four.py` | Game rules, win detection and scoring |
 | `minimax.py` | Minimax with alpha-beta pruning |
-| `players.py` | Human and AI players, difficulty levels |
-| `game_runner.py` | Game loop for the text interface |
-| `cli.py` / `gui.py` | Text and window interfaces |
+| `players.py` | Human player, AI player and difficulty levels |
+| `game_runner.py` | Game loop for the terminal |
+| `cli.py` | Terminal interface |
+| `gui.py` | Window interface |
+| `main.py` | Starts the game and reads the options |
+| `run_gui.py` | Shortcut for the window interface |
+| `tests/test_game.py` | Unit tests |
 
-The search never reads the board directly, so another two-player, turn-based, deterministic game can be plugged in by implementing `Game`:
+The rules, the AI and the interfaces are kept in separate files. The AI never reads the board directly. It only uses these functions:
 
-`initial_state` · `player` · `actions` · `result` · `is_terminal` · `utility` · `evaluate`
+`initial_state`, `player`, `actions`, `result`, `is_terminal`, `utility`, `evaluate`
 
-<img src="assets/divider.svg" width="100%" alt="">
+This means it can play another two-player, turn-based game with no chance involved, if that game provides the same functions.
 
-<a id="tests"></a>
-
-## <img src="assets/icon_tests.svg" width="30" alt="">&nbsp; Tests
+## How to test
 
 ```bash
-cd connect4_minimax
 python -m unittest discover -s tests
 ```
 
-| Area | What is checked |
-|---|---|
-| Rules | Initial state, stacking, horizontal / vertical / diagonal wins, full column, draw |
-| AI | Takes a winning move, blocks the opponent, answers in under 1.5 s, Hard beats Easy (fixed seed) |
+There are 11 tests:
 
-<img src="assets/divider.svg" width="100%" alt="">
+- **Rules (7):** the starting board, piece stacking, horizontal, vertical and diagonal wins, a full column, and a draw.
+- **AI (4):** takes a winning move, blocks the opponent, answers in under 1.5 seconds, and Hard beats Easy (with a fixed random seed).
+
+## Team
+
+Adham Ashraf
