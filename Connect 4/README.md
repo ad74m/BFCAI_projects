@@ -2,8 +2,6 @@
 
 <img src="assets/hero.svg" width="100%" alt="Connect Four AI: Minimax with alpha-beta pruning">
 
-A playable Connect Four game with an AI opponent, built for an **Artificial Intelligence** course project (2026/2027).
-
 <table><tr>
 <td align="center" width="96"><a href="#start"><img src="assets/icon_start.svg" width="38" alt=""><br><b>Start</b></a></td>
 <td align="center" width="96"><a href="#screens"><img src="assets/icon_screens.svg" width="38" alt=""><br><b>Screens</b></a></td>
