@@ -2,11 +2,6 @@
 
 <img src="assets/hero.svg" width="100%" alt="Connect Four AI: Minimax with alpha-beta pruning">
 
-![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
-![Dependencies](https://img.shields.io/badge/dependencies-none-4cc38a)
-![Tests](https://img.shields.io/badge/tests-11%20passing-4cc38a)
-![Interfaces](https://img.shields.io/badge/interfaces-CLI%20%2B%20GUI-f0b429)
-
 A playable Connect Four game with an AI opponent, built for an **Artificial Intelligence** course project (2026/2027).
 
 <table><tr>
