@@ -11,15 +11,16 @@
 <td align="center" width="96"><a href="#speed"><img src="assets/icon_speed.svg" width="38" alt=""><br><b>Speed</b></a></td>
 <td align="center" width="96"><a href="#code"><img src="assets/icon_code.svg" width="38" alt=""><br><b>Code</b></a></td>
 <td align="center" width="96"><a href="#tests"><img src="assets/icon_tests.svg" width="38" alt=""><br><b>Tests</b></a></td>
+<td align="center" width="96"><a href="#docs"><img src="assets/icon_docs.svg" width="38" alt=""><br><b>Docs</b></a></td>
 </tr></table>
 
 </div>
 
-<img src="assets/divider.svg" width="100%" alt="">
+<br>
 
 <a id="start"></a>
 
-## <img src="assets/icon_start.svg" width="30" alt="">&nbsp; Quick start
+<img src="assets/h_start.svg" width="100%" alt="Quick start">
 
 ```bash
 cd connect4_minimax
@@ -38,11 +39,11 @@ No packages to install. The window version uses `tkinter`, which some Linux syst
 - **Text game:** choose the mode, the AI level and your side, then type a column number on each turn.
 - **Window game:** choose the mode, your side and the AI level, press **New game**, then click a column.
 
-<img src="assets/divider.svg" width="100%" alt="">
+<br>
 
 <a id="screens"></a>
 
-## <img src="assets/icon_screens.svg" width="30" alt="">&nbsp; Screens
+<img src="assets/h_screens.svg" width="100%" alt="Screens">
 
 <div align="center">
 <img src="assets/gui.png" width="80%" alt="The tkinter window during a game">
@@ -67,11 +68,11 @@ AI (hard) plays column 4  [1319 nodes, 0.02s]
 Invalid input is rejected with a clear message: not a number, outside the board, or a full column.
 </details>
 
-<img src="assets/divider.svg" width="100%" alt="">
+<br>
 
 <a id="rules"></a>
 
-## <img src="assets/icon_rules.svg" width="30" alt="">&nbsp; The game
+<img src="assets/h_rules.svg" width="100%" alt="The game">
 
 ### Project idea
 
@@ -103,22 +104,13 @@ Players take turns dropping pieces into a board of 7 columns and 6 rows. A piece
 | **Terminal test** | Four in a row, or a full board |
 | **Utility** | `+1` X wins · `-1` O wins · `0` draw |
 
-<img src="assets/divider.svg" width="100%" alt="">
+<br>
 
 <a id="ai"></a>
 
-## <img src="assets/icon_ai.svg" width="30" alt="">&nbsp; How the AI thinks
+<img src="assets/h_ai.svg" width="100%" alt="How the AI thinks">
 
-```mermaid
-flowchart LR
-    A([Current board]) --> B[Try each legal move<br/>centre columns first]
-    B --> C{Game over or<br/>depth limit?}
-    C -- No --> D[Opponent replies<br/>MAX / MIN alternate] --> C
-    C -- Game over --> E[Win / loss: ±10,000 + depth<br/>Draw: 0]
-    C -- Depth limit --> F[Heuristic score]
-    E --> G([Back up values and play the best move])
-    F --> G
-```
+<img src="assets/flow.svg" width="100%" alt="Current board, try each move, look ahead, score it, play the best move. Game over scores plus or minus 10,000 plus depth, a draw 0; at the depth limit the heuristic is used">
 
 | Term | Meaning |
 |---|---|
@@ -136,15 +128,7 @@ flowchart LR
 
 ### A small example
 
-```mermaid
-flowchart TD
-    R([MAX picks 3]) --> L[Left<br/>MIN picks 3]
-    R --> M[Middle<br/>MIN picks 2]
-    R --> N[Right<br/>MIN picks 2]
-    L --> L1[3] & L2[12] & L3[8]
-    M --> M1[2] & M2[4] & M3[6]
-    N --> N1[14] & N2[5] & N3[2]
-```
+<img src="assets/tree.svg" width="100%" alt="Minimax example: MIN values 3, at most 2, and 2. Scores 4 and 6 are pruned. MAX picks 3, the left move">
 
 MIN takes the lowest score in each group, then MAX takes the highest of those, so MAX plays **left**.
 
@@ -156,31 +140,25 @@ Adding the remaining depth to a win makes the AI prefer **faster wins and slower
 
 Every window of 4 cells that only one player can still complete is scored (positive for X, negative for O). A 6 × 7 board has 69 windows.
 
-| Pieces in an open window | 1 | 2 | 3 |
-|---|:-:|:-:|:-:|
-| Score | ±1 | ±5 | ±25 |
+<img src="assets/windows.svg" width="100%" alt="An open window scores 1 with one piece, 5 with two, 25 with three">
 
 Each piece in the centre column adds another ±3. A window holding both colours scores 0.
 
-<img src="assets/divider.svg" width="100%" alt="">
+<br>
 
 <a id="levels"></a>
 
-## <img src="assets/icon_levels.svg" width="30" alt="">&nbsp; Difficulty levels
+<img src="assets/h_levels.svg" width="100%" alt="Difficulty levels">
 
-| Level | Looks ahead | Random moves | Positions* | Time* |
-|---|:-:|:-:|--:|--:|
-| 🟢 **Easy** | 2 moves | 30% | 20 | < 1 ms |
-| 🟡 **Medium** | 4 moves | none | 172 | ≈ 3 ms |
-| 🔴 **Hard** | 6 moves | none | 1,319 | ≈ 20 ms |
+<img src="assets/levels.svg" width="100%" alt="Easy: 2 moves ahead, 30% random, 20 positions, under 1 ms. Medium: 4 moves, 172 positions, about 3 ms. Hard: 6 moves, 1,319 positions, about 20 ms">
 
 <sub>* First move on a 6 × 7 board, when a search is run. Times depend on the machine.</sub>
 
-<img src="assets/divider.svg" width="100%" alt="">
+<br>
 
 <a id="speed"></a>
 
-## <img src="assets/icon_speed.svg" width="30" alt="">&nbsp; Performance
+<img src="assets/h_speed.svg" width="100%" alt="Performance">
 
 <img src="assets/pruning.svg" width="100%" alt="Alpha-beta searches 1,319 positions at depth 6 instead of 137,256">
 
@@ -192,21 +170,16 @@ Each piece in the centre column adds another ±3. A window holding both colours 
 
 <sub>Positions searched for the first move on a 6 × 7 board. Both methods choose the same move value.</sub>
 
-<img src="assets/divider.svg" width="100%" alt="">
+<br>
 
 <a id="code"></a>
 
-## <img src="assets/icon_code.svg" width="30" alt="">&nbsp; Architecture
+<img src="assets/h_code.svg" width="100%" alt="Architecture">
 
-```mermaid
-flowchart TD
-    main[main.py / run_gui.py] --> cli[cli.py] & gui[gui.py]
-    cli --> runner[game_runner.py]
-    cli & gui --> players[players.py]
-    players --> ai[minimax.py]
-    ai --> iface[[game_interface.py]]
-    rules[connect_four.py] -. implements .-> iface
-```
+<img src="assets/arch.svg" width="100%" alt="main and run_gui start cli or gui; these use game_runner and players; players use minimax, which works through game_interface, implemented by connect_four">
+
+<details>
+<summary><b>File by file</b></summary>
 
 | File | Responsibility |
 |---|---|
@@ -219,17 +192,19 @@ flowchart TD
 | `main.py` / `run_gui.py` | Entry points |
 | `tests/test_game.py` | Unit tests |
 
+</details>
+
 10 files, 565 lines of Python, no external libraries.
 
 The search never reads the board directly, so another two-player, turn-based, deterministic game can be plugged in by implementing `Game`:
 
 `initial_state` · `player` · `actions` · `result` · `is_terminal` · `utility` · `evaluate`
 
-<img src="assets/divider.svg" width="100%" alt="">
+<br>
 
 <a id="tests"></a>
 
-## <img src="assets/icon_tests.svg" width="30" alt="">&nbsp; Tests
+<img src="assets/h_tests.svg" width="100%" alt="Tests">
 
 ```bash
 cd connect4_minimax
@@ -241,10 +216,18 @@ python -m unittest discover -s tests
 | Rules | 7 | Initial state, stacking, horizontal / vertical / diagonal wins, full column, draw |
 | AI | 4 | Takes a winning move, blocks the opponent, answers in under 1.5 s, Hard beats Easy (fixed seed) |
 
-<img src="assets/divider.svg" width="100%" alt="">
+<br>
 
-<div align="center">
+<a id="docs"></a>
 
-**Team:** Adham Ashraf
+<img src="assets/h_docs.svg" width="100%" alt="Documents">
 
-</div>
+| Document | Open |
+|---|---|
+| Full documentation | [PDF](docs/Documentation.pdf) · [Word](docs/Documentation.docx) |
+| Presentation | [PowerPoint](Presentation.pptx) |
+| Project brief | [PDF](docs/Project_Brief.pdf) |
+
+<br>
+
+<img src="assets/footer.svg" width="100%" alt="Connect Four, team: Adham Ashraf">
